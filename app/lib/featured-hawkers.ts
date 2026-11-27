@@ -1011,7 +1011,7 @@ export const FEATURED_HAWKERS: FeaturedHawker[] = [
     mustTry: [
       "Sinar Pagi Nasi Padang",
       "Alhambra Satay",
-      "Mee rebus and lontong",
+      "Malay breakfasts",
       "Geylang Briyani Kambing",
     ],
     famousFor:

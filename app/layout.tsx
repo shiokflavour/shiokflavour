@@ -36,6 +36,34 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.shiokflavour.com/#org",
+                  name: "ShiokFlavour",
+                  url: "https://www.shiokflavour.com",
+                  logo: "https://www.shiokflavour.com/images/logo.png",
+                  description:
+                    "An independent guide to Singapore's UNESCO-recognised hawker food heritage: hawker centres, dishes, opening hours and how to order.",
+                  areaServed: "Singapore",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.shiokflavour.com/#website",
+                  name: "ShiokFlavour",
+                  url: "https://www.shiokflavour.com",
+                  inLanguage: "en-SG",
+                  publisher: { "@id": "https://www.shiokflavour.com/#org" },
+                },
+              ],
+            }),
+          }}
+        />
         <meta
           name="google-site-verification"
           content="hOrmAuFgbn4LT9H61eIJYNJi2sDlszQbEp-RaeBX6U0"

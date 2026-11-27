@@ -88,12 +88,7 @@ function DishStructuredData({
       url: "https://www.shiokflavour.com",
     },
     mainEntityOfPage: `https://www.shiokflavour.com/food-heritage/${dish.slug}`,
-    about: {
-      "@type": "FoodEstablishment",
-      servesCuisine: "Singaporean",
-      name: dish.name,
-      description: dish.origin,
-    },
+    about: { "@type": "Thing", name: dish.name, description: dish.origin },
   };
 
   return (

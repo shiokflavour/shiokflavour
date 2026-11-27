@@ -264,6 +264,9 @@ function FeaturedHawkerPage({ h }: { h: FeaturedHawker }) {
                 <ClosureBadge hawkerName={h.name} />
               )}
               <p className="text-base text-sf-muted">{h.address}</p>
+              <p className="max-w-2xl text-[15px] leading-relaxed text-sf-cream/90 sm:text-base">
+                <strong className="text-sf-primary">In short:</strong> {inShort(h)}
+              </p>
 
               {/* Quick stats row */}
               <div className="grid grid-cols-3 gap-3 pt-2">
@@ -878,6 +881,24 @@ function ApiHawkerPage({ hawker }: { hawker: HawkerCentre }) {
 
     </div>
   );
+}
+
+/** One plain, quotable sentence summing up the centre for readers and AI answers. */
+function inShort(h: { name: string; slug: string; hours: string; budgetPerPax: string; nearestMRT: string; mustTry: string[]; whenToGo?: { bestTime: string } }) {
+  const hrs = HAWKER_HOURS[h.slug];
+  const hours = hrs ? `most stalls trade ${coreSummary(hrs)}` : `it is open ${h.hours.split("(")[0].trim()}`;
+  const [station, walk] = h.nearestMRT.split("—").map((x) => x.trim());
+  const mrt = walk ? `${station}, ${walk.charAt(0).toLowerCase()}${walk.slice(1)}` : station;
+  const picks = h.mustTry.slice(0, 3);
+  const pickText = picks.length > 1 ? `${picks.slice(0, -1).join(", ")} and ${picks[picks.length - 1]}` : picks[0];
+  return [
+    `At ${h.name}, ${hours}.`,
+    h.whenToGo?.bestTime,
+    pickText ? `Famous for ${pickText}.` : "",
+    `Expect to pay ${h.budgetPerPax.replace(/\$/g, "S$").replace("–", " to ")} a person; the nearest MRT is ${mrt}.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export default async function HawkerDetailPage({ params }: Props) {

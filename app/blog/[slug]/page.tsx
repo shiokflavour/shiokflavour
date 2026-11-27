@@ -363,9 +363,26 @@ export default async function BlogArticlePage({ params }: Props) {
     .filter((p, idx, arr) => arr.findIndex((q) => q.slug === p.slug) === idx)
     .slice(0, 3);
   const paragraphs = renderArticleBody(post.content);
+  const url = `https://www.shiokflavour.com/blog/${post.slug}`;
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription ?? post.excerpt,
+    image: post.heroImage.startsWith("http") ? post.heroImage : `https://www.shiokflavour.com${post.heroImage}`,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
+    inLanguage: "en-SG",
+    author: { "@id": "https://www.shiokflavour.com/#org", "@type": "Organization", name: "ShiokFlavour", url: "https://www.shiokflavour.com/about" },
+    publisher: { "@id": "https://www.shiokflavour.com/#org" },
+    mainEntityOfPage: url,
+    url,
+    ...(post.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: post.series.name } } : {}),
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
 
       <section className="pb-0 pt-16">
         <div className="mx-auto mb-10 max-w-7xl px-4 sm:px-6 lg:px-8">
