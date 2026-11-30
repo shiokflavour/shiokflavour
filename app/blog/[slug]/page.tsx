@@ -373,7 +373,7 @@ export default async function BlogArticlePage({ params }: Props) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     inLanguage: "en-SG",
-    author: { "@id": "https://www.shiokflavour.com/#org", "@type": "Organization", name: "ShiokFlavour", url: "https://www.shiokflavour.com/about" },
+    author: { "@type": "Organization", name: "ShiokFlavour Team", url: "https://www.shiokflavour.com/about#team" },
     publisher: { "@id": "https://www.shiokflavour.com/#org" },
     mainEntityOfPage: url,
     url,
@@ -405,6 +405,13 @@ export default async function BlogArticlePage({ params }: Props) {
             {post.subtitle}
           </p>
           <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-sf-muted">
+            <span>
+              By{" "}
+              <Link href="/about#team" className="font-semibold text-sf-cream hover:text-sf-primary">
+                ShiokFlavour Team
+              </Link>
+            </span>
+            <span>·</span>
             <span>{post.readTime}</span>
             <span>·</span>
             <span>

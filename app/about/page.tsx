@@ -191,6 +191,42 @@ export default function AboutPage() {
         {/* Full width warm divider */}
         <div className="bg-gradient-to-r from-transparent via-sf-primary/20 to-transparent h-px" />
 
+        {/* Section — Who writes ShiokFlavour, and how facts are checked */}
+        <section id="team" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
+          <div className="w-8 h-px bg-sf-primary mb-6" />
+          <h2 className="text-3xl font-bold text-sf-cream mb-6">The ShiokFlavour Team</h2>
+          <p className="text-lg leading-relaxed text-sf-muted mb-5">
+            Every guide on this site is written and checked by the ShiokFlavour Team. We are small. ShiokFlavour began as one
+            hawker lover&apos;s passion project, and the team grows as readers send in tips, corrections and photos. When
+            someone contributes, we credit them by name.
+          </p>
+          <h3 className="text-xl font-bold text-sf-cream mt-10 mb-4">How we check our facts</h3>
+          <ul className="space-y-3">
+            {[
+              "Opening hours and rest days are checked against each stall's or centre's Google Maps listing, and our guides show when they were last updated.",
+              "Hawker centre cleaning closures come live from the National Environment Agency's published schedule on data.gov.sg.",
+              "Prices come from recent sources, and where we quote a specific price we say when and where it was charged.",
+              "Where a story is disputed, like who made the first Katong laksa, we say so instead of picking a side.",
+              "When a stall closes or moves, we update or remove it. Spot something out of date? Tell us and we will fix it.",
+            ].map((line, i) => (
+              <li key={i} className="flex items-start gap-4 rounded-xl border border-white/[0.07] bg-sf-surface/50 px-5 py-4">
+                <span className="text-sf-primary font-bold text-sm mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                <p className="text-base leading-relaxed text-sf-muted">{line}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base text-sf-muted">
+            Want to contribute a tip, a photo or a correction?{" "}
+            <Link href="/contact" className="text-sf-primary underline decoration-sf-primary/40 underline-offset-4 hover:decoration-sf-primary">
+              Get in touch
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* Full width warm divider */}
+        <div className="bg-gradient-to-r from-transparent via-sf-primary/20 to-transparent h-px" />
+
         {/* Section — About our photos (AI illustration disclosure) */}
         <section
           id="our-photos"

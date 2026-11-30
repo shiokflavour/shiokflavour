@@ -81,7 +81,7 @@ function DishStructuredData({
     headline: `${dish.name} | Singapore Food Heritage`,
     description: dish.description.slice(0, 200),
     image: dish.imageUrl,
-    author: { "@type": "Organization", name: "ShiokFlavour" },
+    author: { "@type": "Organization", name: "ShiokFlavour Team", url: "https://www.shiokflavour.com/about#team" },
     publisher: {
       "@type": "Organization",
       name: "ShiokFlavour",
