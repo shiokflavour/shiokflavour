@@ -5,6 +5,7 @@ import { TourMatcher, TourTable } from "./tours";
 import { TourFaq } from "./tours-faq";
 import { PadangDecoder } from "./padang-decoder";
 import { CnyCalendar, CnyFaq, CnyFoods } from "./cny";
+import { HolidayFaq, HolidayHawkerCalendar } from "./public-holidays";
 
 const PARTS: Record<string, (guideId: string) => React.ReactNode> = {
   picker: (id) => <GuidePicker guideId={id} />,
@@ -29,6 +30,8 @@ const STANDALONE: Record<string, () => React.ReactNode> = {
   "cny-calendar": () => <CnyCalendar />,
   "cny-foods": () => <CnyFoods />,
   "cny-faq": () => <CnyFaq />,
+  "ph-calendar": () => <HolidayHawkerCalendar />,
+  "ph-faq": () => <HolidayFaq />,
 };
 
 export function ArticleWidget({ id }: { id: string }) {
