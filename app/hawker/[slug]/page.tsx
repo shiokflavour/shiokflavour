@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? [`${hoursLead}, plus ${picks.join(" and ")}.`, `${hoursLead}, plus ${picks[0]}.`, `${hoursLead}.`]
       : [];
     const description =
+      featured.metaDescription ??
       options.find((d) => d.length <= 160) ??
       featured.seoDescription ??
       `What to eat at ${featured.name}: ${featured.mustTry

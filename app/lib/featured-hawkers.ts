@@ -10,6 +10,8 @@ export type FeaturedHawker = {
   /** Optional hand-written Google title / snippet. */
   seoTitle?: string;
   seoDescription?: string;
+  /** Hand-written meta description; overrides the automatic hours-led one. */
+  metaDescription?: string;
   address: string;
   lat: number;
   lng: number;
@@ -145,9 +147,27 @@ export const FEATURED_HAWKERS: FeaturedHawker[] = [
   {
     id: 2,
     slug: "lau-pa-sat",
+    updatedAt: "2026-12-09",
     name: "Lau Pa Sat",
     seoTitle:
-      "Lau Pa Sat: Opening Hours, Best Stalls & What to Eat | ShiokFlavour",
+      "Lau Pa Sat Opening Hours, Satay Street Times & Best Stalls",
+    metaDescription:
+      "Lau Pa Sat is open 24 hours; most stalls run 11am to 10pm. Satay Street opens 7pm weekdays and 3pm weekends, until 3am. Live open-now check and best stalls.",
+    faqs: [
+      {
+        q: "What time does Satay Street at Lau Pa Sat open?",
+        a: "Satay Street opens at 7pm on weekdays and at 3pm on weekends, when Boon Tat Street closes to traffic and the satay carts set up beside Lau Pa Sat. It runs until about 3am.",
+      },
+      {
+        q: "Is Lau Pa Sat open 24 hours?",
+        a: "Yes, the market building is open 24 hours a day, every day. Individual stalls keep their own hours, though: most trade from late morning until about 10pm, so late at night your choice is smaller, apart from Satay Street outside.",
+      },
+      {
+        q: "What time does Lau Pa Sat close?",
+        a: "The building never closes. Most indoor stalls stop serving by about 10pm, and Satay Street winds down at around 3am.",
+      },
+    ],
+
     seoDescription:
       "Lau Pa Sat guide: Satay Street on Boon Tat Street, Lao Fu Zi char kway teow, Warong Pak Sapari mee soto and more in a 1894 national monument.",
     address: "18 Raffles Quay, CBD",
@@ -429,10 +449,27 @@ export const FEATURED_HAWKERS: FeaturedHawker[] = [
   {
     id: 5,
     slug: "newton-food-centre",
-    updatedAt: "2026-11-18",
+    updatedAt: "2026-12-09",
     name: "Newton Food Centre",
     seoTitle:
-      "Newton Food Centre: Opening Hours, Best Stalls & What to Eat",
+      "Newton Food Centre (Newton Circus): Opening Hours & Best Stalls",
+    metaDescription:
+      "Is Newton Food Centre open 24 hours? Not quite: most stalls run 12pm to 10:30pm and a few supper stalls until 2am or later. Live open-now check and best stalls.",
+    faqs: [
+      {
+        q: "Is Newton Food Centre open 24 hours?",
+        a: "The centre itself is open around the clock, but its stalls are not. Most trade from about 12pm to 10.30pm, a few open for breakfast, and a handful of supper stalls stay open until 2am or later. Come for dinner if you want the most stalls open; the open-now panel at the top of this page shows what is likely trading right now.",
+      },
+      {
+        q: "Is Newton Circus the same as Newton Food Centre?",
+        a: "Yes. The centre opened in 1971 as Newton Circus Hawker Centre, named after the Newton Circus roundabout it stood beside, and many Singaporeans still call it Newton Circus. Today it is officially Newton Food Centre, at 500 Clemenceau Avenue North, a short walk from Newton MRT.",
+      },
+      {
+        q: "What time is the best time to go to Newton Food Centre?",
+        a: "Evening, from about 6pm. That is when the BBQ seafood, satay and oyster omelette stalls are all cooking. Come from Wednesday to Saturday if you want both Hup Kee and Heng, the two famous oyster omelette and carrot cake stalls.",
+      },
+    ],
+
     seoDescription:
       "Newton Food Centre guide: Hup Kee oyster omelette, Heng carrot cake, Alliance Seafood BBQ seafood, Kwang Kee fish soup and Kwee Heng duck rice.",
     address: "500 Clemenceau Avenue North, Newton",
