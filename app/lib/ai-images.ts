@@ -30,6 +30,7 @@ export const AI_IMAGES = new Set<string>([
   "/images/food/nasi-padang-plate-ai.jpg",
   "/images/food/lo-hei-hawker-ai.jpg",
   "/images/food/katong-laksa-ai.jpg",
+  "/images/food/nyonya-kueh-ai.jpg",
   "/images/blog/chicken-rice-sauces.jpg",
   "/images/blog/chicken-rice-set.jpg",
   "/images/blog/chicken-rice-stall.jpg",
